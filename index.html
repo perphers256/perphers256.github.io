@@ -47,9 +47,22 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 @keyframes pulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero .tagline,.hero .intro,.hero .actions,.portrait-wrap,.hero .eyebrow:after{animation:none}}
 
+
+/* PERPHERS music player */
+.music-player{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:22px;background:linear-gradient(130deg,#1b1913,#101010 70%);border:1px solid var(--line);border-radius:8px;margin-top:26px}
+.music-art{width:66px;height:66px;border-radius:6px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f4dda0,#8d6826 58%,#21190b);color:#17120a;font-size:1.7rem;box-shadow:0 5px 22px #0008}
+.music-meta small{display:block;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;font-weight:700}
+.music-meta strong{display:block;font:700 1.25rem "Playfair Display",Georgia,serif;margin:3px 0}
+.music-meta span{color:var(--muted);font-size:.88rem}
+.music-play{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#17120a;font-size:1.1rem;cursor:not-allowed;opacity:.75}
+.music-status{grid-column:1/-1;color:var(--muted);font-size:.82rem;margin:0}
+.music-track{height:4px;background:#39342a;border-radius:8px;margin-top:10px;overflow:hidden}
+.music-track span{display:block;width:0;height:100%;background:var(--gold)}
+@media(max-width:480px){.music-player{grid-template-columns:auto 1fr;gap:13px}.music-play{grid-column:2;grid-row:1;justify-self:end}.music-status{grid-column:1/-1}}
+
 </style></head>
 <body><div class="wrap">
-<header><a class="brand" href="#home">PERPHERS</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#gallery">Gallery</a><a href="#vision">Vision</a><a href="#contact">Contact</a></nav></header>
+<header><a class="brand" href="#home">PERPHERS</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#gallery">Gallery</a><a href="#music">Music</a><a href="#vision">Vision</a><a href="#contact">Contact</a></nav></header>
 <main>
 <div class="hero" id="home"><div><div class="eyebrow">Welcome to my world</div><h1>PER<span>PHERS</span></h1><div class="tagline">THE SILENT KILLER.</div><p class="intro">Quiet focus. Big ambitions. A journey built on curiosity, consistency and the courage to aim higher. This is my personal space — a little about who I am and where I'm headed.</p><div class="actions"><a class="btn primary" href="#about">Discover my story</a><a class="btn" href="https://wa.me/256703516606" target="_blank" rel="noopener">Message me on WhatsApp</a></div></div><div class="portrait-wrap"><img class="portrait" src="assets/profile.jpg" alt="Portrait of PERPHERS"></div></div>
 <section id="about"><div class="eyebrow">A little about me</div><div class="about-grid"><div><h2>Focused on the person I'm becoming.</h2></div><div><p class="section-intro">I'm PERPHERS, based in Kira, Uganda. I enjoy learning, exploring ideas and turning ambition into action. I believe progress comes from staying curious, working consistently and keeping a clear vision of the future.</p><div class="quote">“Move in silence. Let your progress make the noise.”</div></div></div></section>
@@ -68,6 +81,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Ocean waves rolling toward the shore" loading="lazy"><figcaption>Find your horizon</figcaption></figure>
 <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Mountain under a starry night sky" loading="lazy"><figcaption>Dream without limits</figcaption></figure>
 </div><p class="gallery-note">Gallery photos are illustrative images sourced from Unsplash. Your own photos can be added anytime.</p></section>
+
+
+<section id="music"><div class="eyebrow">The sound of my world</div><h2>PERPHERS vibes.</h2><p class="section-intro">A little music while you explore. The player is ready for my first track.</p>
+<div class="music-player" aria-label="Music player coming soon">
+<div class="music-art" aria-hidden="true">♫</div>
+<div class="music-meta"><small>Coming soon</small><strong>PERPHERS playlist</strong><span>My soundtrack • Track 01</span><div class="music-track" aria-hidden="true"><span></span></div></div>
+<button class="music-play" type="button" disabled aria-label="Music player coming soon">▶</button>
+<p class="music-status">Music will be available here once an audio track is added.</p>
+</div></section>
 
 <section id="vision"><div class="vision"><div class="eyebrow">Looking ahead</div><h2>Big dreams. Steady progress.</h2><p>My goal is to keep learning, develop useful skills and stay committed to the future I'm working towards. The journey is still unfolding — and this is only the beginning.</p></div></section>
 <section id="contact"><div class="eyebrow">Let's connect</div><h2>Find me online.</h2><p class="section-intro">Want to reach out? Send me a message or find me on my social platforms.</p><div class="contact-grid"><div class="contact-card"><h3>WhatsApp</h3><p>For a direct message, tap below.</p><a class="btn primary" href="https://wa.me/256703516606" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><p>+256 703 516 606</p></div><div class="contact-card"><h3>Social platforms</h3><p>Follow <span class="gold">@perphers</span>.</p><div class="socials"><a href="https://www.instagram.com/perphers/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.net/@perphers" target="_blank" rel="noopener">Threads ↗</a><a href="https://www.tiktok.com/@perphers" target="_blank" rel="noopener">TikTok ↗</a></div></div></div><p class="section-intro">📍 Kira, Uganda</p></section>
