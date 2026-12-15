@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="PERPHERS — ideas, creativity, football, gaming, building and big ambitions.">
+<title>PERPHERS — Think. Create. Rise.</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c30;--text:#f4f7fb;--muted:#aab7ca;--accent:#67e8c0;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17304a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.15rem;font-weight:850;letter-spacing:.18em;text-decoration:none}nav{display:flex;gap:24px}nav a{color:var(--muted);text-decoration:none;font-size:.92rem}nav a:hover,nav a:focus{color:var(--accent)}
+.hero{padding:100px 0 86px;max-width:790px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:750}
+h1{font-size:clamp(3.2rem,10vw,6.8rem);line-height:.98;letter-spacing:-.065em;margin:20px 0}h1 span{color:var(--accent)}.intro{color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);max-width:650px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}.btn.primary{background:var(--accent);color:#07151a;border-color:var(--accent)}
+section{padding:62px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.04em}.section-intro{color:var(--muted);max-width:650px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:14px;padding:23px}.symbol{color:var(--accent);font-size:1.45rem}.card h3{margin:10px 0 5px;font-size:1.12rem}.card p{color:var(--muted);margin:0}
+.vision{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px}.vision p{color:var(--muted);margin-bottom:0;max-width:720px}footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:.9rem}
+@media(max-width:650px){header{align-items:flex-start;gap:16px;flex-direction:column}nav{gap:16px;flex-wrap:wrap}.hero{padding:72px 0 60px}.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="#" aria-label="PERPHERS home">PERPHERS</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#vision">My vision</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">Welcome to my space</div><h1>Think. Create.<br><span>Rise.</span></h1><p class="intro">I'm PERPHERS — curious, creative and always looking ahead. This is a place to share what inspires me, what I'm learning and the ambitions I'm working towards.</p><div class="actions"><a class="btn primary" href="#about">Get to know me</a><a class="btn" href="#interests">Explore my interests</a></div></div>
+<section id="about"><h2>A little about PERPHERS</h2><p class="section-intro">I enjoy exploring ideas, learning new things and finding creative ways to turn curiosity into progress. I believe big goals begin with small steps, consistency and an open mind.</p></section>
+<section id="interests"><h2>Things I enjoy</h2><p class="section-intro">A few interests that keep me curious and motivated.</p><div class="cards">
+<article class="card"><div class="symbol" aria-hidden="true">⚽</div><h3>Football</h3><p>The teamwork, energy and skill of the beautiful game.</p></article>
+<article class="card"><div class="symbol" aria-hidden="true">⌂</div><h3>Building &amp; creating</h3><p>I'm fascinated by buildings, design and how ideas become real things.</p></article>
+<article class="card"><div class="symbol" aria-hidden="true">🎮</div><h3>Gaming</h3><p>A fun way to explore challenges, strategy and creativity.</p></article>
+<article class="card"><div class="symbol" aria-hidden="true">✈</div><h3>Aviation</h3><p>One of my biggest ambitions is to become a pilot and explore the world of flight.</p></article>
+</div></section>
+<section id="vision"><div class="vision"><div class="eyebrow">Looking ahead</div><h2>Big dreams. Steady progress.</h2><p>My goal is to keep learning, develop useful skills and stay focused on the future I want to build. This journey is just getting started.</p></div></section>
+</main><footer>© <span id="year">2026</span> PERPHERS. Built with purpose.</footer></div>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
