@@ -60,6 +60,22 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 .music-track span{display:block;width:0;height:100%;background:var(--gold)}
 @media(max-width:480px){.music-player{grid-template-columns:auto 1fr;gap:13px}.music-play{grid-column:2;grid-row:1;justify-self:end}.music-status{grid-column:1/-1}}
 
+
+/* YouTube playlist */
+.radio-panel{margin-top:26px;padding:24px;background:linear-gradient(135deg,#1b1913,#101010);border:1px solid var(--line);border-radius:8px}
+.radio-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.radio-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#d7b45e;color:#17120a;font-size:1.25rem}
+.radio-heading strong{display:block;font:700 1.3rem "Playfair Display",Georgia,serif}
+.radio-heading small{color:var(--muted)}
+.song-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.song-link{display:flex;align-items:center;gap:12px;padding:12px 13px;background:#0d0d0d;border:1px solid rgba(215,180,94,.16);text-decoration:none;border-radius:4px;transition:.2s}
+.song-link:hover{border-color:var(--gold);background:#201b10;transform:translateY(-2px)}
+.song-number{color:var(--gold);font-weight:700;font-size:.82rem;min-width:24px}
+.song-name{font-weight:600;flex:1}
+.song-play{color:#ff5555;font-size:.85rem}
+.radio-note{color:var(--muted);font-size:.85rem;margin:16px 0 0}
+@media(max-width:560px){.song-list{grid-template-columns:1fr}.radio-panel{padding:17px}}
+
 </style></head>
 <body><div class="wrap">
 <header><a class="brand" href="#home">PERPHERS</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#gallery">Gallery</a><a href="#music">Music</a><a href="#vision">Vision</a><a href="#contact">Contact</a></nav></header>
@@ -83,12 +99,30 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 </div><p class="gallery-note">Gallery photos are illustrative images sourced from Unsplash. Your own photos can be added anytime.</p></section>
 
 
-<section id="music"><div class="eyebrow">The sound of my world</div><h2>PERPHERS vibes.</h2><p class="section-intro">A little music while you explore. The player is ready for my first track.</p>
-<div class="music-player" aria-label="Music player coming soon">
-<div class="music-art" aria-hidden="true">♫</div>
-<div class="music-meta"><small>Coming soon</small><strong>PERPHERS playlist</strong><span>My soundtrack • Track 01</span><div class="music-track" aria-hidden="true"><span></span></div></div>
-<button class="music-play" type="button" disabled aria-label="Music player coming soon">▶</button>
-<p class="music-status">Music will be available here once an audio track is added.</p>
+<section id="music"><div class="eyebrow">The sound of my world</div><h2>PERPHERS RADIO.</h2><p class="section-intro">Your favourite hits in one place. Choose a song to find it on YouTube.</p>
+<div class="radio-panel">
+<div class="radio-heading"><div class="radio-mark">♫</div><div><strong>TOP SONGS 2026</strong><small>PERPHERS playlist • YouTube</small></div></div>
+<div class="song-list">
+<a class="song-link" href="https://www.youtube.com/results?search_query=Memories%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">01</span><span class="song-name">Memories</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Starboy%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">02</span><span class="song-name">Starboy</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Broken%20Angel%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">03</span><span class="song-name">Broken Angel</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Ghost%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">04</span><span class="song-name">Ghost</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Another%20Love%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">05</span><span class="song-name">Another Love</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Blinding%20Lights%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">06</span><span class="song-name">Blinding Lights</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Unholy%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">07</span><span class="song-name">Unholy</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Attention%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">08</span><span class="song-name">Attention</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Love%20Me%20Like%20You%20Do%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">09</span><span class="song-name">Love Me Like You Do</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Don't%20Let%20Me%20Down%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">10</span><span class="song-name">Don't Let Me Down</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Leave%20The%20Door%20Open%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">11</span><span class="song-name">Leave The Door Open</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Side%20to%20Side%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">12</span><span class="song-name">Side to Side</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Scared%20To%20Be%20Lonely%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">13</span><span class="song-name">Scared To Be Lonely</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Mood%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">14</span><span class="song-name">Mood</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Cupid%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">15</span><span class="song-name">Cupid</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=ABCDEFU%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">16</span><span class="song-name">ABCDEFU</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Kings%20And%20Queens%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">17</span><span class="song-name">Kings And Queens</span><span class="song-play">▶ YouTube</span></a>
+<a class="song-link" href="https://www.youtube.com/results?search_query=Treat%20You%20Better%20official%20music%20video" target="_blank" rel="noopener"><span class="song-number">18</span><span class="song-name">Treat You Better</span><span class="song-play">▶ YouTube</span></a>
+</div>
+<p class="radio-note">Tap any song to open YouTube search results. Playback is handled by YouTube, and visitors can choose the version they want.</p>
 </div></section>
 
 <section id="vision"><div class="vision"><div class="eyebrow">Looking ahead</div><h2>Big dreams. Steady progress.</h2><p>My goal is to keep learning, develop useful skills and stay committed to the future I'm working towards. The journey is still unfolding — and this is only the beginning.</p></div></section>
