@@ -36,6 +36,25 @@
 <aside class="right"><div class="sidebox"><h2>About PERPHERS</h2><p class="muted small">A community concept for sharing photos, videos, ideas and good moments.</p><a class="tag" href="index.html">Visit main site ↗</a></div><div class="sidebox"><h2>Coming in future steps</h2><p class="muted small">Photo and video posts, follows, comments, reporting and moderation are still being built.</p></div></aside>
 </main>
 <footer class="footer">© <span id="year"></span> PERPHERS · The Silent Killer<br>Built step by step.</footer>
+<script>
+(function(){
+ const button=document.getElementById("publish");
+ const status=document.getElementById("postStatus");
+ if(button&&status){
+  button.addEventListener("click",function(){
+   if(status.textContent==="Checking your account…"||status.textContent===""){
+    status.textContent="The Post button responded. Connecting to PERPHERS…";
+   }
+  },true);
+ }
+ window.addEventListener("error",function(e){
+  if(status)status.textContent="Page error: "+(e.message||"Please refresh the page.");
+ });
+ window.addEventListener("unhandledrejection",function(e){
+  if(status)status.textContent="Connection error: "+(e.reason?.message||"Please refresh and sign in again.");
+ });
+})();
+</script>
 <script type="module">
 import { supabase } from "./supabase.js";
 const statusBox=document.getElementById("postStatus"), accountStatus=document.getElementById("accountStatus"), feed=document.getElementById("feedPosts"), field=document.getElementById("postText"), publish=document.getElementById("publish");
