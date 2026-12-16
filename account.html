@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Join PERPHERS</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--gold:#d7b45e;--pale:#f4dda0;--text:#f7f3e9;--muted:#aaa49a;--line:rgba(215,180,94,.25)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#29200e 0,#090909 55%);color:var(--text);font:15px/1.5 system-ui,sans-serif;display:grid;place-items:center;padding:22px}
+a{color:var(--pale);text-decoration:none}.wrap{width:min(100%,440px)}.brand{text-align:center;font-size:1.65rem;font-weight:900;letter-spacing:.24em;color:var(--pale);margin-bottom:7px}.tag{text-align:center;color:var(--muted);margin-bottom:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 18px 60px #0008}h1{font-size:1.35rem;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px}.tabs{display:flex;gap:8px;margin-bottom:20px}.tab{flex:1;padding:10px;border:1px solid var(--line);background:#0d0d0d;color:var(--muted);border-radius:8px;font-weight:700;cursor:pointer}.tab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}label{display:block;font-size:.88rem;margin:13px 0 6px}input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0c0c0c;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--gold)}.submit{width:100%;margin-top:18px;padding:12px;border:0;border-radius:8px;background:var(--gold);color:#17120a;font-weight:900;font-size:1rem}.hint{font-size:.82rem;color:var(--muted);margin-top:17px}.warning{margin-top:16px;padding:12px;border-radius:9px;background:#211b0e;border:1px solid #725a25;color:#e8d8ac;font-size:.82rem}.back{text-align:center;margin-top:18px;color:var(--muted);font-size:.9rem}.hidden{display:none}
+</style>
+</head>
+<body><main class="wrap">
+<div class="brand">PERPHERS</div><div class="tag">Connect · Share · Discover</div>
+<section class="card">
+<h1 id="heading">Welcome back</h1><p class="sub" id="sub">Sign in to your PERPHERS account.</p>
+<div class="tabs"><button class="tab active" id="loginTab" type="button">Log in</button><button class="tab" id="signupTab" type="button">Create account</button></div>
+<form id="accountForm">
+<div id="nameField" class="hidden"><label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="40" autocomplete="nickname" placeholder="Your display name"></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+<button class="submit" type="submit" id="submitButton">Log in</button>
+</form>
+<div class="warning"><strong>Preview only:</strong> account registration is not connected yet. Do not enter a real password here. We will connect secure sign-in after the free database setup is ready.</div>
+<p class="hint">Keep your email and password private. Never share a password or verification code with anyone.</p>
+</section><div class="back"><a href="social.html">← Back to PERPHERS</a></div>
+</main>
+<script>
+const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab'),heading=document.getElementById('heading'),sub=document.getElementById('sub'),nameField=document.getElementById('nameField'),submitButton=document.getElementById('submitButton'),password=document.getElementById('password');
+function setMode(signup){loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);heading.textContent=signup?'Create your account':'Welcome back';sub.textContent=signup?'Join the PERPHERS community.':'Sign in to your PERPHERS account.';nameField.classList.toggle('hidden',!signup);submitButton.textContent=signup?'Create account':'Log in';password.autocomplete=signup?'new-password':'current-password';}
+loginTab.addEventListener('click',()=>setMode(false));signupTab.addEventListener('click',()=>setMode(true));
+document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();alert('This is a visual preview only. Account creation and login are not active yet. Please do not enter real account details.');});
+</script></body></html>
