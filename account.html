@@ -21,13 +21,56 @@ a{color:var(--pale);text-decoration:none}.wrap{width:min(100%,440px)}.brand{text
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
 <button class="submit" type="submit" id="submitButton">Log in</button>
 </form>
-<div class="warning"><strong>Preview only:</strong> account registration is not connected yet. Do not enter a real password here. We will connect secure sign-in after the free database setup is ready.</div>
+<div class="warning">Use an email address you control. Keep your password private and never share it in chat. New accounts may need email confirmation.</div><p id="status" role="status" aria-live="polite" class="hint"></p>
 <p class="hint">Keep your email and password private. Never share a password or verification code with anyone.</p>
 </section><div class="back"><a href="social.html">← Back to PERPHERS</a></div>
 </main>
-<script>
+<script type="module">
+import { supabase } from "./supabase.js";
+const statusBox=document.getElementById("status");
 const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab'),heading=document.getElementById('heading'),sub=document.getElementById('sub'),nameField=document.getElementById('nameField'),submitButton=document.getElementById('submitButton'),password=document.getElementById('password');
 function setMode(signup){loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);heading.textContent=signup?'Create your account':'Welcome back';sub.textContent=signup?'Join the PERPHERS community.':'Sign in to your PERPHERS account.';nameField.classList.toggle('hidden',!signup);submitButton.textContent=signup?'Create account':'Log in';password.autocomplete=signup?'new-password':'current-password';}
 loginTab.addEventListener('click',()=>setMode(false));signupTab.addEventListener('click',()=>setMode(true));
-document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();alert('This is a visual preview only. Account creation and login are not active yet. Please do not enter real account details.');});
+
+async function ensureProfile(user){
+  const {data: existing,error: lookupError}=await supabase.from("profiles").select("id").eq("id",user.id).maybeSingle();
+  if(lookupError) throw lookupError;
+  if(existing) return;
+  const raw=(user.email||"member").split("@")[0].toLowerCase();
+  let username=raw.replace(/[^a-z0-9_]/g,"").slice(0,18) || "member";
+  const displayName=user.user_metadata?.display_name || username;
+  const {error}=await supabase.from("profiles").insert({id:user.id,username,display_name:displayName});
+  if(error) throw error;
+}
+document.getElementById("accountForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const signup=signupTab.classList.contains("active");
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const displayName=document.getElementById("displayName").value.trim();
+  submitButton.disabled=true;
+  statusBox.textContent=signup?"Creating your account…":"Signing you in…";
+  try{
+    if(signup){
+      if(!displayName){statusBox.textContent="Please enter a display name.";return;}
+      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:displayName}}});
+      if(error) throw error;
+      if(data.session && data.user){
+        await ensureProfile(data.user);
+        statusBox.textContent="Your PERPHERS account is ready. You are signed in!";
+      }else{
+        statusBox.textContent="Check your email for the confirmation link. After confirming, return here and log in.";
+      }
+    }else{
+      const {data,error}=await supabase.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      await ensureProfile(data.user);
+      statusBox.textContent="Welcome back! You are signed in to PERPHERS.";
+    }
+  }catch(error){
+    statusBox.textContent=error.message || "Something went wrong. Please check your details and try again.";
+  }finally{
+    submitButton.disabled=false;
+  }
+});
 </script></body></html>
