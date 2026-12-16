@@ -9,7 +9,7 @@
 <header class="top"><div class="bar"><a class="logo" href="social.html">PERPHERS</a><nav class="nav"><a href="social.html">Home</a><a href="account.html">Account</a><a href="index.html">Main site</a></nav></div></header>
 <main class="wrap">
 <section class="panel">
-<div class="head"><img class="avatar" src="assets/profile.jpg" alt="Profile picture"><div><h1 id="name">PERPHERS</h1><div class="muted" id="handle">@perphers</div><div class="stats"><span><b>0</b> posts</span><span><b>0</b> followers</span><span><b>0</b> following</span></div></div></div>
+<div class="head"><img class="avatar" id="avatarImage" src="assets/profile.jpg" alt="Profile picture"><div><h1 id="name">PERPHERS</h1><div class="muted" id="handle">@perphers</div><div class="stats"><span><b>0</b> posts</span><span><b>0</b> followers</span><span><b>0</b> following</span></div></div></div>
 <p class="bio" id="bio">Welcome to my PERPHERS profile. Sharing ideas, moments and creativity.</p>
 <button class="btn" id="editButton" type="button">Edit profile</button>
 <p class="muted" id="status" role="status" aria-live="polite">Loading your profile…</p>
@@ -19,6 +19,7 @@
 <label>Bio<textarea id="bioInput" maxlength="160">Welcome to my PERPHERS profile. Sharing ideas, moments and creativity.</textarea></label>
 <button class="btn" type="submit">Save profile</button>
 </form>
+<div class="section" style="margin-top:18px"><h2>Profile picture</h2><p class="muted">Choose a JPG, PNG or WebP image (maximum 3 MB). Your picture is private for now.</p><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" id="uploadAvatar" type="button" style="margin-top:10px">Upload picture</button></div>
 </section>
 <section class="section"><h2>Posts</h2><div class="grid"><div class="tile">Your first post will appear here</div><div class="tile">Photo posts</div><div class="tile">Video posts</div></div></section>
 <div class="note">Your profile details are stored in PERPHERS. Profile photos, followers and posts will be connected in later steps. Keep personal contact details private.</div>
@@ -26,6 +27,9 @@
 <script type="module">
 import { supabase } from "./supabase.js";
 const statusBox=document.getElementById("status");
+const avatarImage=document.getElementById("avatarImage");
+const avatarFile=document.getElementById("avatarFile");
+const uploadAvatar=document.getElementById("uploadAvatar");
 let currentUser=null;
 const editButton=document.getElementById('editButton'),form=document.getElementById('editForm');
 editButton.addEventListener('click',()=>{form.hidden=!form.hidden;editButton.textContent=form.hidden?'Edit profile':'Close editor';});
@@ -39,7 +43,7 @@ async function loadProfile(){
       const link=document.createElement("a");link.href="account.html";link.textContent=" Go to login";link.style.color="#f4dda0";statusBox.append(link);return;
     }
     currentUser=user;
-    const {data,error}=await supabase.from("profiles").select("username,display_name,bio").eq("id",user.id).maybeSingle();
+    const {data,error}=await supabase.from("profiles").select("username,display_name,bio,avatar_path").eq("id",user.id).maybeSingle();
     if(error) throw error;
     if(!data){
       statusBox.textContent="Your profile is not set up yet. Please log out and log in again from the Account page.";
@@ -51,6 +55,7 @@ async function loadProfile(){
     document.getElementById("nameInput").value=data.display_name||"";
     document.getElementById("handleInput").value=data.username||"";
     document.getElementById("bioInput").value=data.bio||"";
+    if(data.avatar_path){const {data:photo,error:photoError}=await supabase.storage.from("avatars").createSignedUrl(data.avatar_path,3600);if(!photoError&&photo?.signedUrl)avatarImage.src=photo.signedUrl;}
     statusBox.textContent="Your PERPHERS profile is connected.";
   }catch(error){statusBox.textContent=error.message||"Could not load your profile. Please try again.";}
 }
@@ -75,5 +80,30 @@ form.addEventListener("submit",async e=>{
   }catch(error){statusBox.textContent=error.message||"Could not save profile. The username may already be taken.";}
   finally{save.disabled=false;}
 });
+
+uploadAvatar.addEventListener("click",async()=>{
+  if(!currentUser){statusBox.textContent="Please log in first.";return;}
+  const file=avatarFile.files?.[0];
+  if(!file){statusBox.textContent="Choose a profile picture first.";return;}
+  const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)){statusBox.textContent="Choose a JPG, PNG or WebP image.";return;}
+  if(file.size>3*1024*1024){statusBox.textContent="The picture must be 3 MB or smaller.";return;}
+  const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+  const path=currentUser.id+"/avatar."+ext;
+  uploadAvatar.disabled=true;statusBox.textContent="Uploading your picture…";
+  try{
+    const {error:uploadError}=await supabase.storage.from("avatars").upload(path,file,{upsert:true,contentType:file.type});
+    if(uploadError)throw uploadError;
+    const {error:saveError}=await supabase.from("profiles").update({avatar_path:path}).eq("id",currentUser.id);
+    if(saveError)throw saveError;
+    const {data:photo,error:photoError}=await supabase.storage.from("avatars").createSignedUrl(path,3600);
+    if(photoError)throw photoError;
+    avatarImage.src=photo.signedUrl;
+    statusBox.textContent="Profile picture uploaded successfully!";
+    avatarFile.value="";
+  }catch(error){statusBox.textContent=error.message||"Upload failed. Please try again.";}
+  finally{uploadAvatar.disabled=false;}
+});
+
 loadProfile();
 </script></body></html>
