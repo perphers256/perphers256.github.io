@@ -65,7 +65,7 @@ async function loadFeed(){
 async function init(){
  const {data:{user},error}=await supabase.auth.getUser();if(error){statusBox.textContent=error.message;return;}
  currentUser=user;
- if(!user){accountStatus.textContent="LOGIN REQUIRED";statusBox.textContent="Please log in before creating a post.";publish.disabled=true;}
+ if(!user){accountStatus.textContent="LOGIN REQUIRED";statusBox.textContent="Please log in before creating a post.";publish.disabled=false;}
  else{accountStatus.textContent="CONNECTED";statusBox.textContent="You are signed in. Text posts are submitted for review.";}
  await loadFeed();
 }
@@ -75,8 +75,9 @@ publish.addEventListener("click",async()=>{
  publish.disabled=true;statusBox.textContent="Submitting your post for review…";
  try{const {error}=await supabase.from("posts").insert({user_id:currentUser.id,body:body,moderation_status:"pending"});if(error)throw error;field.value="";statusBox.textContent="Post submitted! It will be visible publicly only after approval.";await loadFeed();}
  catch(error){statusBox.textContent=error.message||"Could not submit your post.";}
- finally{publish.disabled=!currentUser;}
+ finally{publish.disabled=false;}
 });
-document.getElementById("year").textContent=new Date().getFullYear();init();
+document.getElementById("year").textContent=new Date().getFullYear();
+init().catch(error=>{statusBox.textContent="PERPHERS could not connect: "+(error.message||"Please refresh and try again.");publish.disabled=false;});
 </script>
 </body></html>
