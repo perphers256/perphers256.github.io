@@ -140,81 +140,56 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 <section id="vision"><div class="vision"><div class="eyebrow">Looking ahead</div><h2>Big dreams. Steady progress.</h2><p>My goal is to keep learning, develop useful skills and stay committed to the future I'm working towards. The journey is still unfolding — and this is only the beginning.</p></div></section>
 <section id="advertise"><div class="eyebrow">For brands & businesses</div><h2>Advertise with PERPHERS.</h2><p class="section-intro">Put your business in front of people discovering the PERPHERS brand. We welcome enquiries from Ugandan businesses, creators and event organisers.</p><div class="cards"><article class="card"><div class="symbol">✦</div><h3>Featured promotion</h3><p>A sponsored feature introducing your product, service or event.</p></article><article class="card"><div class="symbol">▣</div><h3>Website placement</h3><p>Ask about available promotional space on the PERPHERS website.</p></article><article class="card"><div class="symbol">↗</div><h3>Social promotion</h3><p>Discuss a campaign that combines the website with our social platforms.</p></article><article class="card"><div class="symbol">✉</div><h3>Custom campaign</h3><p>Tell us your goals and request a promotion plan and quotation.</p></article></div><div class="vision" style="margin-top:22px"><h3>Interested in partnering with PERPHERS?</h3><p>Send your business name, what you want to promote, your preferred dates and budget. We will discuss availability and pricing before any promotion is published.</p><div class="actions"><a class="btn primary" href="https://wa.me/256703516606?text=Hello%20PERPHERS%2C%20I%27m%20interested%20in%20advertising%20my%20business%20on%20your%20website." target="_blank" rel="noopener">Enquire about advertising ↗</a></div></div><p class="gallery-note">Paid promotions will be clearly labelled as sponsored. Advertising requests are subject to review and availability.</p></section>
 <section id="contact"><div class="eyebrow">Let's connect</div><h2>Find me online.</h2><p class="section-intro">Want to reach out? Send me a message or find me on my social platforms.</p><div class="contact-grid"><div class="contact-card"><h3>WhatsApp</h3><p>For a direct message, tap below.</p><a class="btn primary" href="https://wa.me/256703516606" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><p>+256 703 516 606</p></div><div class="contact-card"><h3>Social platforms</h3><p>Follow <span class="gold">@perphers</span>.</p><div class="socials"><a href="https://www.instagram.com/perphers/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.net/@perphers" target="_blank" rel="noopener">Threads ↗</a><a href="https://www.tiktok.com/@perphers" target="_blank" rel="noopener">TikTok ↗</a></div></div></div><p class="section-intro">📍 Kira, Uganda</p></section>
-</main><footer><span>© <span id="year"></span> <span class="gold">PERPHERS</span>. All rights reserved.</span><span>THE SILENT KILLER.</span><a href="privacy-policy.html">Privacy Policy</a></footer></div>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <!-- PERPHERS MARKETPLACE -->
 <style>
-.marketplace {
-  padding: 25px 16px;
-  margin: 25px 0;
-  background: #171717;
-  color: white;
-  border-radius: 15px;
-}
-.marketplace h2 {
-  color: #f5c542;
-  text-align: center;
-}
-.marketplace input,
-.marketplace textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: 1px solid #555;
-  box-sizing: border-box;
-}
-.marketplace button {
-  width: 100%;
-  padding: 14px;
-  background: #20b968;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
-}
+#perphers-marketplace{padding:64px 0;border-top:1px solid var(--line)}
+#perphers-marketplace .market-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px}
+#perphers-marketplace .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+#perphers-marketplace .market-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#101010}
+#perphers-marketplace .market-card h3{color:var(--gold2);font-size:1.25rem;margin:6px 0}
+#perphers-marketplace .market-tag{color:var(--gold);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+#perphers-marketplace input,#perphers-marketplace textarea{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #625637;border-radius:8px;background:#090909;color:#fff;font:inherit}
+#perphers-marketplace button{padding:13px 18px;border:0;border-radius:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;font-weight:800;font:inherit;cursor:pointer}
+#perphers-marketplace .market-note{color:var(--muted);font-size:.9rem}
 </style>
-
-<section class="marketplace">
-  <h2>🛍️ PERPHERS MARKETPLACE</h2>
-  <p>Advertise your products with PERPHERS!</p>
-
-  <form id="marketForm">
-    <input id="seller" placeholder="Your name" required>
-    <input id="product" placeholder="Product name" required>
-    <input id="price" placeholder="Product price" required>
-    <textarea id="description" placeholder="Describe your product" required></textarea>
-    <input id="photo" type="url" placeholder="Product photo link (optional)">
-    <button type="submit">Submit Advertisement</button>
-  </form>
-
-  <p style="font-size:13px">
-    Your advertisement will be reviewed before publication.
-    Send your product photo separately on WhatsApp.
-  </p>
+<section id="perphers-marketplace">
+  <div class="wrap">
+    <p class="eyebrow">Shop • Discover • Promote</p>
+    <h2>🛍️ PERPHERS MARKETPLACE</h2>
+    <p class="section-intro">A place for businesses and independent sellers to promote their products. Every advert is reviewed before it is featured.</p>
+    <div class="market-grid">
+      <article class="market-card"><div class="market-tag">Sponsored space</div><h3>Your product could appear here</h3><p class="market-note">Send us your product photo, price and description to request a listing.</p></article>
+      <article class="market-card"><div class="market-tag">Promote your business</div><h3>Reach PERPHERS visitors</h3><p class="market-note">Contact us to discuss an advertising placement and pricing.</p></article>
+      <article class="market-card"><div class="market-tag">Reviewed listings</div><h3>Quality comes first</h3><p class="market-note">Listings are checked before they are published. Paid placements are labelled as sponsored.</p></article>
+    </div>
+    <div class="market-panel">
+      <h3>Submit a product advertisement</h3>
+      <p class="market-note">Complete the details below. This opens WhatsApp so you can send your request for review. It does not publish automatically.</p>
+      <form id="marketForm">
+        <input id="seller" placeholder="Your name or business name" required>
+        <input id="product" placeholder="Product name" required>
+        <input id="price" placeholder="Price (include currency)" required>
+        <textarea id="description" rows="4" placeholder="Product description and important details" required></textarea>
+        <input id="photo" type="url" placeholder="Product photo link (optional)">
+        <button type="submit">Send advert request on WhatsApp</button>
+      </form>
+      <p class="market-note">WhatsApp: +256 703 516 606. You can also send the product photo directly in the WhatsApp chat.</p>
+    </div>
+  </div>
 </section>
-
 <script>
-document.getElementById("marketForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const seller = document.getElementById("seller").value;
-  const product = document.getElementById("product").value;
-  const price = document.getElementById("price").value;
-  const description = document.getElementById("description").value;
-  const photo = document.getElementById("photo").value;
-
-  const message =
-    "PERPHERS MARKETPLACE ADVERTISEMENT\n" +
-    "Seller: " + seller + "\n" +
-    "Product: " + product + "\n" +
-    "Price: " + price + "\n" +
-    "Description: " + description + "\n" +
-    "Photo link: " + (photo || "Will send separately");
-
-  window.location.href =
-    "https://wa.me/256703516606?text=" +
-    encodeURIComponent(message);
-});
+(function(){
+  const form=document.getElementById("marketForm");
+  if(!form) return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    const get=id=>document.getElementById(id).value.trim();
+    const message="PERPHERS MARKETPLACE ADVERT REQUEST\nSeller: "+get("seller")+"\nProduct: "+get("product")+"\nPrice: "+get("price")+"\nDescription: "+get("description")+"\nPhoto link: "+(get("photo")||"Will send separately");
+    window.open("https://wa.me/256703516606?text="+encodeURIComponent(message),"_blank");
+  });
+})();
 </script>
+</main><footer><span>© <span id="year"></span> <span class="gold">PERPHERS</span>. All rights reserved.</span><span>THE SILENT KILLER.</span><a href="privacy-policy.html">Privacy Policy</a></footer></div>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
 </body></html>
