@@ -170,10 +170,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
         <input id="product" placeholder="Product name" required>
         <input id="price" placeholder="Price (include currency)" required>
         <textarea id="description" rows="4" placeholder="Product description and important details" required></textarea>
-        <input id="photo" type="url" placeholder="Product photo link (optional)">
+        <label for="photoFile" class="market-note" style="display:block;margin-top:14px">Choose a product picture from your phone or computer</label>
+        <input id="photoFile" type="file" accept="image/*" capture="environment" style="padding:12px">
+        <div id="photoPreviewWrap" hidden style="margin:12px 0">
+          <p class="market-note">Selected picture preview:</p>
+          <img id="photoPreview" alt="Selected product preview" style="display:block;max-width:100%;max-height:260px;border-radius:10px;border:1px solid #625637">
+          <button type="button" id="clearPhoto" style="margin-top:8px;background:#333;color:#fff">Remove picture</button>
+        </div>
+        <input id="photo" type="url" placeholder="Or paste a photo link (optional)">
         <button type="submit">Send advert request on WhatsApp</button>
       </form>
-      <p class="market-note">WhatsApp: +256 703 516 606. You can also send the product photo directly in the WhatsApp chat.</p>
+      <p class="market-note">After WhatsApp opens, tap the attachment icon and choose the picture from your Gallery to send it with your request. Selecting it here only previews it; it is not uploaded to PERPHERS yet.</p>
     </div>
   </div>
 </section>
@@ -181,6 +188,22 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);f
 (function(){
   const form=document.getElementById("marketForm");
   if(!form) return;
+  const fileInput=document.getElementById("photoFile");
+  const previewWrap=document.getElementById("photoPreviewWrap");
+  const preview=document.getElementById("photoPreview");
+  let selectedPhotoName="";
+  fileInput.addEventListener("change",function(){
+    const file=fileInput.files && fileInput.files[0];
+    if(!file){previewWrap.hidden=true;preview.removeAttribute("src");selectedPhotoName="";return;}
+    if(!file.type.startsWith("image/")){alert("Please choose an image file.");fileInput.value="";return;}
+    selectedPhotoName=file.name;
+    const reader=new FileReader();
+    reader.onload=function(){preview.src=reader.result;previewWrap.hidden=false;};
+    reader.readAsDataURL(file);
+  });
+  document.getElementById("clearPhoto").addEventListener("click",function(){
+    fileInput.value="";preview.removeAttribute("src");previewWrap.hidden=true;selectedPhotoName="";
+  });
   form.addEventListener("submit",function(e){
     e.preventDefault();
     const get=id=>document.getElementById(id).value.trim();
